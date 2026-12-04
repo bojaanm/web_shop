@@ -1,0 +1,55 @@
+
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "storage": { "rules": "storage.rules" },
+  "hosting": {
+    "public": "build/web",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ]
+      }
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "web-shop-b0186",
+          "appId": "1:126034099551:android:c37a0f204a03aa5c314aea",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "web-shop-b0186",
+          "configurations": {
+            "android": "1:126034099551:android:c37a0f204a03aa5c314aea",
+            "ios": "1:126034099551:ios:0080fc1c3d2057f3314aea",
+            "macos": "1:126034099551:ios:0080fc1c3d2057f3314aea",
+            "web": "1:126034099551:web:15977291a526c1fa314aea",
+            "windows": "1:126034099551:web:fcd76cc203f81f26314aea"
+          }
+        }
+      }
+    }
+  }
+}

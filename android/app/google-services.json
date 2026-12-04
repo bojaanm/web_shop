@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "126034099551",
+    "project_id": "web-shop-b0186",
+    "storage_bucket": "web-shop-b0186.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:126034099551:android:c37a0f204a03aa5c314aea",
+        "android_client_info": {
+          "package_name": "com.example.web_shop"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "126034099551-9qphf7714ojfn0kkk34dden4r9832gnk.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA9gJy-ykJweSVMYd9DtZ1p3S0MI5g_acI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "126034099551-9qphf7714ojfn0kkk34dden4r9832gnk.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "126034099551-ap7d19a0bsb797dm8dcgboe5n3ojm8d9.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.webShop"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function isAdmin() {
+      return request.auth != null &&
+        exists(/databases/$(db)/documents/admins/$(request.auth.uid));
+    }
+    // Gost smije samo SMANJITI zalihu (kupovina / rezervacija)
+    function stockDecrease() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stock'])
+        && request.resource.data.stock >= 0
+        && request.resource.data.stock < resource.data.stock;
+    }
+    match /products/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+      allow update: if stockDecrease();
+    }
+    match /orders/{id} {
+      allow create: if true;
+      allow get: if true;          // ID je nasumičan, služi za stranicu "Hvala"
+      allow list, update, delete: if isAdmin();
+    }
+    match /reservations/{id} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+    // Firebase extension "Trigger Email" čita ovu kolekciju
+    match /mail/{id} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
